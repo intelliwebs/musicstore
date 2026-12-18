@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAULA MUSIC</title>
+  <style>
+    :root {
+      --bg: #e6ebf2;
+      --surface: #e6ebf2;
+      --surface-alt: #dde3ec;
+      --shadow-dark: #c2cbd8;
+      --shadow-light: #ffffff;
+      --cyan: #0891b2;
+      --cyan-bright: #06b6d4;
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --neu-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      --neu-out-sm: 4px 4px 9px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+      --neu-in: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 108px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: var(--surface);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 6px 0 18px rgba(194, 203, 216, 0.55);
+      z-index: 15;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .cube {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(145deg, #22d3ee, #f59e0b);
+      display: grid; place-items: center;
+      font-weight: 900; color: #ffffff;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .brand h1 { font-size: 1.15rem; margin: 0; letter-spacing: 0.08em; color: var(--text); }
+    .brand small { color: var(--cyan); font-size: 0.72rem; font-weight: 700; }
+
+    .user-box {
+      background: var(--surface);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: var(--neu-out-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover { color: var(--cyan); transform: translateY(-1px); }
+    .btn:active { box-shadow: var(--neu-in-sm); transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #22d3ee, #0891b2);
+      color: #ffffff;
+      box-shadow: 4px 4px 10px rgba(8, 145, 178, 0.35), -4px -4px 10px var(--shadow-light);
+    }
+
+    .btn-primary:hover { color: #ffffff; filter: brightness(1.05); }
+
+    .btn-gold {
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      color: #ffffff;
+      box-shadow: 4px 4px 10px rgba(217, 119, 6, 0.35), -4px -4px 10px var(--shadow-light);
+    }
+
+    .btn-gold:hover { color: #ffffff; filter: brightness(1.05); }
+
+    main { padding: 26px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .search {
+      flex: 1; min-width: 220px; max-width: 420px;
+      background: var(--surface);
+      border: none;
+      box-shadow: var(--neu-in-sm);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 999px;
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .search::placeholder { color: var(--muted); }
+    .search:focus { box-shadow: var(--neu-in); }
+
+    .hero {
+      display: grid; grid-template-columns: 1fr 280px; gap: 20px;
+      background: var(--surface);
+      box-shadow: var(--neu-out);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 26px;
+    }
+
+    canvas {
+      width: 100%; height: 110px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      box-shadow: var(--neu-in);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      box-shadow: var(--neu-out);
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover { transform: translateY(-3px); }
+
+    .card.active {
+      box-shadow: var(--neu-out), 0 0 0 2px var(--gold-bright);
+    }
+
+    .cover {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      box-shadow: var(--neu-in-sm);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: 4px;
+    }
+
+    .cover img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: var(--neu-in-sm);
+      color: var(--cyan);
+    }
+
+    @keyframes speakerPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.72; }
+    }
+
+    @keyframes eqBar {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    .speaker-icon {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .is-playing .speaker-icon {
+      animation: speakerPulse 1.1s ease-in-out infinite;
+    }
+
+    .playing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--surface);
+      box-shadow: var(--neu-in-sm);
+      padding: 4px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 15px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--cyan-bright), var(--gold-bright));
+    }
+
+    .eq-bars i:nth-child(1) { animation: eqBar 0.75s ease-in-out infinite; }
+    .eq-bars i:nth-child(2) { animation: eqBar 0.55s ease-in-out 0.15s infinite; }
+    .eq-bars i:nth-child(3) { animation: eqBar 0.85s ease-in-out 0.3s infinite; }
+
+    .card.active.is-paused .eq-bars i {
+      animation: none;
+      height: 5px;
+      opacity: 0.5;
+    }
+
+    .cover-playing-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: rgba(230, 235, 242, 0.94);
+      box-shadow: var(--neu-out-sm);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .player {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: var(--surface);
+      box-shadow: 0 -8px 20px rgba(194, 203, 216, 0.7);
+      padding: 12px 22px;
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 16px;
+      align-items: center;
+      z-index: 40;
+    }
+
+    .controls { display: flex; gap: 12px; align-items: center; justify-content: center; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(30, 41, 59, 0.35);
+      backdrop-filter: blur(6px);
+      display: none; place-items: center;
+      z-index: 60; padding: 16px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      width: 100%; max-width: 500px;
+      background: var(--surface);
+      box-shadow: 12px 12px 28px rgba(100, 116, 139, 0.35), -8px -8px 20px rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+    .field input, .field select {
+      background: var(--surface);
+      border: none;
+      box-shadow: var(--neu-in-sm);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+    .tab.active { box-shadow: var(--neu-in-sm); color: var(--cyan); }
+
+    .toast-wrap {
+      position: fixed; top: 18px; right: 18px; z-index: 80;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .toast {
+      background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      border-left: 4px solid var(--cyan);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      body { padding-bottom: 152px; }
+      main { padding: 14px; }
+      .app { grid-template-columns: 1fr; }
+      aside { box-shadow: 0 6px 14px rgba(194, 203, 216, 0.55); }
+      .hero {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 13px 14px;
+        margin-bottom: 16px;
+        background: var(--bg);
+        box-shadow: 0 10px 22px rgba(194, 203, 216, 0.85), -4px -4px 10px var(--shadow-light);
+      }
+      .hero h2 { font-size: 1rem; margin: 4px 0; }
+      .hero p { margin-bottom: 6px !important; font-size: 0.82rem; }
+      .hero canvas { height: 64px; }
+      .grid { position: relative; z-index: 10; }
+      .player { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-wrap" id="toasts"></div>
+
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="cube">PM</div>
+        <div>
+          <h1>PAULA MUSIC</h1>
+          <small>DJ SETS · PÚBLICO</small>
+        </div>
+      </div>
+
+      <div class="user-box" id="authBox">
+        <div style="color:var(--muted);">Modo: <strong style="color:var(--text);">Invitado (solo escucha)</strong></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold" style="flex:1; padding:8px;" onclick="abrirAuth('login')">Entrar</button>
+          <button class="btn" style="flex:1; padding:8px;" onclick="abrirAuth('register')">Registrarse</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="uploadBtn" style="display:none;" onclick="abrirModal()">+ Subir mi música</button>
+      <button class="btn" onclick="cargarMezclas()">Sincronizar catálogo</button>
+
+      <div style="color:var(--muted); font-size:0.82rem; line-height:1.5;">
+        Cualquier visitante puede escuchar. Regístrate para publicar tus mezclas y editar o borrar solo las tuyas.
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <input class="search" id="searchInput" placeholder="Buscar mezcla, DJ, género o BPM..." oninput="renderGrid()" />
+        <select class="search" id="genreFilter" style="max-width:190px; border-radius:14px;" onchange="renderGrid()">
+          <option value="">Todos los géneros</option>
+        </select>
+        <label id="onlyMineWrap" style="display:none; align-items:center; gap:6px; font-size:0.85rem; color:var(--muted); cursor:pointer; font-weight:600;">
+          <input type="checkbox" id="onlyMineFilter" onchange="renderGrid()" />
+          Solo mis mezclas
+        </label>
+      </div>
+
+      <section class="hero">
+        <div>
+          <span class="tag">PUBLIC CATALOG</span>
+          <h2 style="margin:8px 0 6px;">Mezclas de la comunidad</h2>
+          <p id="statsText" style="color:var(--muted); margin:0 0 12px;">Cargando catálogo...</p>
+          <canvas id="visualizer"></canvas>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:center; gap:8px;">
+          <div style="font-size:0.78rem; color:var(--gold); font-weight:800; letter-spacing:0.06em; display:flex; align-items:center; gap:8px;">
+            <span id="heroSpeaker" class="speaker-icon">🔊</span>
+            <span>REPRODUCIENDO AHORA</span>
+          </div>
+          <div id="heroTitle" style="font-size:1.2rem; font-weight:700;">—</div>
+          <div id="heroMeta" style="color:var(--muted); font-size:0.9rem;">Selecciona un MP3</div>
+        </div>
+      </section>
+
+      <section class="grid" id="mixGrid"></section>
+    </main>
+  </div>
+
+  <footer class="player">
+    <div>
+      <div id="nowTitle" style="font-weight:700; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
+        <span id="nowSpeaker" class="speaker-icon" style="display:none;">🔊</span>
+        <span id="nowTitleText">Sin reproducción</span>
+      </div>
+      <div id="nowArtist" style="color:var(--muted); font-size:0.8rem;">PAULA MUSIC</div>
+    </div>
+    <div>
+      <div class="controls">
+        <button class="btn" onclick="prevMix()">⏮</button>
+        <button class="btn btn-gold" id="playBtn" onclick="togglePlay()">▶</button>
+        <button class="btn" onclick="nextMix()">⏭</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; margin-top:6px;">
+        <span id="timeCur" style="font-size:0.75rem; color:var(--muted); font-weight:600;">00:00</span>
+        <input type="range" id="seekBar" value="0" max="100" oninput="seekAudio(this.value)" />
+        <span id="timeDur" style="font-size:0.75rem; color:var(--muted); font-weight:600;">03:00</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-size:0.8rem; color:var(--muted); font-weight:600;">Vol</span>
+      <input type="range" min="0" max="1" step="0.05" value="0.85" oninput="audio.volume = this.value" />
+    </div>
+  </footer>
+
+  <!-- Modal Auth (Login / Registro / Recuperar contraseña) -->
+  <div class="modal-backdrop" id="authBackdrop">
+    <div class="modal">
+      <div class="tabs">
+        <button type="button" class="btn tab active" id="tabLogin" onclick="setAuthMode('login')">Iniciar sesión</button>
+        <button type="button" class="btn tab" id="tabRegister" onclick="setAuthMode('register')">Crear cuenta</button>
+        <button type="button" class="btn tab" id="tabRecover" onclick="setAuthMode('recover')">Recuperar clave</button>
+      </div>
+
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <div class="field" id="nameField" style="display:none;">
+          <label>Nombre artístico / DJ</label>
+          <input id="authNombre" placeholder="Ej: DJ Lucas" />
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input id="authEmail" type="email" required placeholder="tu@correo.com" />
+        </div>
+        <div class="field" id="passField">
+          <label>Contraseña (mín. 8 caracteres)</label>
+          <input id="authPass" type="password" required minlength="8" placeholder="••••••••" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px;">
+          <button type="button" class="btn" id="forgotBtn" style="padding:8px 10px; font-size:0.82rem;" onclick="setAuthMode('recover')">
+            ¿Olvidaste tu clave?
+          </button>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn" onclick="cerrarAuth()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="authSubmitBtn">Entrar</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="recoverPanel" style="display:none;">
+        <p style="color:var(--muted); font-size:0.86rem; margin-top:0; line-height:1.45;">
+          1. Pedí un código de 6 dígitos a tu correo. 2. Ingresalo junto con tu nueva contraseña (vence en 15 min).
+        </p>
+
+        <form id="requestCodeForm" onsubmit="submitRequestCode(event)" style="margin-bottom:14px;">
+          <div class="field">
+            <label>Correo electrónico registrado</label>
+            <input id="recEmail" type="email" required placeholder="tu@correo.com" />
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="submit" class="btn btn-gold" id="recSendBtn">Enviar código</button>
+          </div>
+        </form>
+
+        <form id="resetPassForm" onsubmit="submitResetPass(event)">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="field">
+              <label>Código (6 dígitos)</label>
+              <input id="recCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="123456" />
+            </div>
+            <div class="field">
+              <label>Nueva contraseña</label>
+              <input id="recNewPass" type="password" required minlength="8" placeholder="Mín. 8 caracteres" />
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+            <button type="button" class="btn" onclick="cerrarAuth()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="recResetBtn">Guardar nueva clave</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Subir / Editar Mezcla -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-top:0;">Subir mezcla al catálogo</h3>
+      <form id="mixForm" onsubmit="submitMix(event)">
+        <input type="hidden" id="mixId" />
+        <div class="field">
+          <label>Título de la mezcla</label>
+          <input id="mixTitulo" required placeholder="Ej: Sunset Warmup Vol. 01" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field">
+            <label>BPM</label>
+            <input id="mixBpm" type="number" value="126" />
+          </div>
+          <div class="field">
+            <label>Duración</label>
+            <input id="mixDuracion" value="03:00" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Género</label>
+          <input id="mixGenero" value="Melodic House" placeholder="House, Techno, Afro..." />
+        </div>
+        <div class="field">
+          <label>URL MP3 pública (raw / CDN)</label>
+          <input id="mixUrl" type="url" required placeholder="https://.../mix01.mp3" />
+        </div>
+        <div class="field">
+          <label>URL Portada (opcional)</label>
+          <input id="mixCover" type="url" placeholder="https://..." />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+          <button type="button" class="btn" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Publicar mezcla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <audio id="audio" crossorigin="anonymous"></audio>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbz0CoDtEuwe-sjevTC84Pkj6l_Y07NtmTn5jslfDK5uEg1fGdDir49yMnhH57n6yFTsAQ/exec';
+    const PUBLIC_APP_URL = 'https://intelliwebs.github.io/mp3/';
+    const SESSION_KEY = 'paula_music_session';
+
+    const audio = document.getElementById('audio');
+    let mixes = [];
+    let currentIndex = -1;
+    let authMode = 'login';
+    let session = cargarSesion();
+    let audioCtx, analyser, sourceNode;
+
+    async function api(action, payload = {}) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload }),
+        redirect: 'follow'
+      });
+      const data = await res.json();
+      if (!data || data.ok === false) {
+        throw new Error(data?.error || 'Error de comunicación con el servidor');
+      }
+      return data;
+    }
+
+    function getShareUrl(mixId) {
+      const base = (PUBLIC_APP_URL || window.location.href.split('?')[0]).replace(/\/+$/, '/');
+      return `${base}?mix=${encodeURIComponent(mixId)}`;
+    }
+
+    function normEmail(v) {
+      return String(v || '').trim().toLowerCase();
+    }
+
+    function duracionVisible(val) {
+      const s = String(val || '').trim();
+      if (!s || s.includes('1899') || s.includes('GMT')) return '';
+      return s;
+    }
+
+    function cargarSesion() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+      catch { return null; }
+    }
+
+    function guardarSesion(s) {
+      session = s;
+      if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(SESSION_KEY);
+      renderAuthUI();
+      renderGrid();
+    }
+
+    function renderAuthUI() {
+      const box = document.getElementById('authBox');
+      const uploadBtn = document.getElementById('uploadBtn');
+      const onlyMineWrap = document.getElementById('onlyMineWrap');
+      const onlyMineCheckbox = document.getElementById('onlyMineFilter');
+
+      if (session && session.token) {
+        box.innerHTML = `
+          <div>
+            <div style="font-weight:700; color:var(--cyan);">${escapeHtml(session.nombre || session.email)}</div>
+            <div style="color:var(--muted); font-size:0.74rem;">${escapeHtml(session.email)} · ${escapeHtml(session.rol || 'user')}</div>
+          </div>
+          <button class="btn" style="padding:7px;" onclick="cerrarSesion()">Cerrar sesión</button>
+        `;
+        uploadBtn.style.display = 'block';
+        onlyMineWrap.style.display = 'flex';
+      } else {
+        box.innerHTML = `
+          <div style="color:var(--muted);">Modo: <strong style="color:var(--text);">Invitado (solo escucha)</strong></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-gold" style="flex:1; padding:8px;" onclick="abrirAuth('login')">Entrar</button>
+            <button class="btn" style="flex:1; padding:8px;" onclick="abrirAuth('register')">Registrarse</button>
+          </div>
+        `;
+        uploadBtn.style.display = 'none';
+        onlyMineWrap.style.display = 'none';
+        if (onlyMineCheckbox) onlyMineCheckbox.checked = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    function toast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.getElementById('toasts').appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      const isRec = mode === 'recover';
+
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', isReg);
+      document.getElementById('tabRecover').classList.toggle('active', isRec);
+
+      document.getElementById('authForm').style.display = isRec ? 'none' : 'block';
+      document.getElementById('recoverPanel').style.display = isRec ? 'block' : 'none';
+
+      document.getElementById('nameField').style.display = isReg ? 'flex' : 'none';
+      document.getElementById('authNombre').required = isReg;
+      document.getElementById('forgotBtn').style.display = mode === 'login' ? 'inline-block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Crear cuenta' : 'Entrar';
+    }
+
+    function abrirAuth(mode) {
+      setAuthMode(mode);
+      document.getElementById('authForm').reset();
+      document.getElementById('authBackdrop').classList.add('open');
+    }
+
+    function cerrarAuth() {
+      document.getElementById('authBackdrop').classList.remove('open');
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const email = normEmail(document.getElementById('authEmail').value);
+      const password = document.getElementById('authPass').value;
+      const nombre = document.getElementById('authNombre').value.trim();
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        if (authMode === 'register') {
+          await api('registrarUsuario', { nombre, email, password });
+          toast('Cuenta creada. Ya podés iniciar sesión.');
+          setAuthMode('login');
+        } else {
+          const res = await api('iniciarSesion', { email, password });
+          guardarSesion(res.session);
+          cerrarAuth();
+          toast(`Bienvenido, ${res.session.nombre || res.session.email}`);
+        }
+      } catch (err) {
+        toast('Error de auth: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function cerrarSesion() {
+      try {
+        if (session?.token) await api('cerrarSesion', { token: session.token });
+      } catch (_) {}
+      guardarSesion(null);
+      toast('Sesión cerrada');
+    }
+
+    async function submitRequestCode(e) {
+      e.preventDefault();
+      const email = normEmail(document.getElementById('recEmail').value);
+      const btn = document.getElementById('recSendBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await api('solicitarRecuperacionClave', { email });
+        toast(res.mensaje || 'Código enviado. Revisá tu correo.');
+      } catch (err) {
+        toast('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitResetPass(e) {
+      e.preventDefault();
+      const email = normEmail(document.getElementById('recEmail').value);
+      const codigo = document.getElementById('recCode').value.trim();
+      const nuevaPassword = document.getElementById('recNewPass').value;
+      const btn = document.getElementById('recResetBtn');
+      btn.disabled = true;
+
+      try {
+        await api('restablecerClave', { email, codigo, nuevaPassword });
+        toast('Contraseña actualizada. Ya podés iniciar sesión.');
+        document.getElementById('requestCodeForm').reset();
+        document.getElementById('resetPassForm').reset();
+        document.getElementById('authEmail').value = email;
+        setAuthMode('login');
+      } catch (err) {
+        toast('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setupVisualizer() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      sourceNode = audioCtx.createMediaElementSource(audio);
+      sourceNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      drawVisualizer();
+    }
+
+    function drawVisualizer() {
+      const canvas = document.getElementById('visualizer');
+      const ctx = canvas.getContext('2d');
+      const data = new Uint8Array(analyser ? analyser.frequencyBinCount : 64);
+
+      function frame() {
+        requestAnimationFrame(frame);
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (analyser) analyser.getByteFrequencyData(data);
+        const barW = canvas.width / data.length;
+        for (let i = 0; i < data.length; i++) {
+          const h = analyser ? (data[i] / 255) * canvas.height * 0.9 : 8;
+          const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+          grad.addColorStop(0, '#0891b2');
+          grad.addColorStop(1, '#f59e0b');
+          ctx.fillStyle = grad;
+          ctx.fillRect(i * barW + 1, canvas.height - h, Math.max(2, barW - 2), h);
+        }
+      }
+      frame();
+    }
+
+    function updatePlayingIndicators() {
+      const playing = currentIndex !== -1 && !audio.paused;
+      const hero = document.querySelector('.hero');
+      const nowTitleWrap = document.getElementById('nowTitle');
+      const nowSpeaker = document.getElementById('nowSpeaker');
+
+      if (hero) hero.classList.toggle('is-playing', playing);
+      if (nowTitleWrap && nowSpeaker) {
+        nowTitleWrap.classList.toggle('is-playing', playing);
+        nowSpeaker.style.display = currentIndex !== -1 ? 'inline-block' : 'none';
+        nowSpeaker.textContent = playing ? '🔊' : '🔈';
+      }
+    }
+
+    async function cargarMezclas() {
+      try {
+        const res = await api('listarMezclas');
+        mixes = res.mixes || [];
+        poblarGeneros();
+        renderGrid();
+        toast(`Catálogo actualizado (${mixes.length} mezclas)`);
+
+        const params = new URLSearchParams(window.location.search);
+        const sharedId = params.get('mix');
+        if (sharedId) {
+          const foundIdx = mixes.findIndex(m => String(m.id) === String(sharedId));
+          if (foundIdx !== -1) {
+            currentIndex = foundIdx;
+            const m = mixes[foundIdx];
+            document.getElementById('heroTitle').textContent = m.titulo;
+            document.getElementById('heroMeta').textContent = `${m.autor_nombre || 'Comunidad'} · ${m.genero} · ${m.bpm} BPM`;
+            document.getElementById('nowTitleText').textContent = m.titulo;
+            document.getElementById('nowArtist').textContent = `${m.autor_nombre || 'PAULA MUSIC'} · ${m.genero} · ${m.bpm} BPM`;
+          }
+        }
+      } catch (err) {
+        toast('Error al leer catálogo: ' + err.message);
+        mixes = [];
+        renderGrid();
+      }
+    }
+
+    function poblarGeneros() {
+      const sel = document.getElementById('genreFilter');
+      const actual = sel.value;
+      const generos = [...new Set(mixes.map(m => m.genero).filter(Boolean))];
+      sel.innerHTML = '<option value="">Todos los géneros</option>' +
+        generos.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      sel.value = actual;
+    }
+
+    function puedeGestionar(m) {
+      if (!session || !session.token) return false;
+      const owner = normEmail(m.creado_por);
+      const me = normEmail(session.email);
+      return Boolean(owner && me && owner === me);
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const g = document.getElementById('genreFilter').value;
+      const onlyMine = Boolean(session?.token && document.getElementById('onlyMineFilter')?.checked);
+
+      const filtered = mixes.filter(m => {
+        const matchQ = !q ||
+          String(m.titulo || '').toLowerCase().includes(q) ||
+          String(m.genero || '').toLowerCase().includes(q) ||
+          String(m.autor_nombre || '').toLowerCase().includes(q) ||
+          String(m.bpm || '').includes(q);
+        const matchG = !g || m.genero === g;
+        const matchMine = !onlyMine || puedeGestionar(m);
+        return matchQ && matchG && matchMine;
+      });
+
+      document.getElementById('statsText').textContent = `${mixes.length} mezclas públicas · escucha libre`;
+      const grid = document.getElementById('mixGrid');
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">No hay mezclas para mostrar todavía.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => {
+        const idx = mixes.findIndex(x => x.id === m.id);
+        const isCurrent = idx === currentIndex;
+        const isPlayingCurrent = isCurrent && !audio.paused;
+        const activeClass = isCurrent ? `active ${isPlayingCurrent ? 'is-playing' : 'is-paused'}` : '';
+
+        const coverChip = isCurrent ? `
+          <span class="cover-playing-chip">
+            <span class="speaker-icon">${isPlayingCurrent ? '🔊' : '🔈'}</span>
+            <span class="eq-bars"><i></i><i></i><i></i></span>
+          </span>
+        ` : '';
+
+        const statusRow = isCurrent ? `
+          <div class="playing-badge">
+            <span class="speaker-icon">${isPlayingCurrent ? '🔊' : '🔈'}</span>
+            <span>${isPlayingCurrent ? 'Escuchando ahora' : 'En pausa'}</span>
+          </div>
+        ` : '';
+
+        const ownerButtons = puedeGestionar(m) ? `
+          <button class="btn" style="padding:7px 10px;" onclick="editarMixById('${escapeHtml(m.id)}')">✎</button>
+          <button class="btn" style="padding:7px 10px;" onclick="borrarMix('${escapeHtml(m.id)}')">✕</button>
+        ` : '';
+
+        const dur = duracionVisible(m.duracion);
+        const metaLine = dur
+          ? `Por ${escapeHtml(m.autor_nombre || 'Comunidad')} · ${escapeHtml(dur)}`
+          : `Por ${escapeHtml(m.autor_nombre || 'Comunidad')}`;
+
+        return `
+          <article class="card ${activeClass}">
+            <div class="cover" onclick="playIndex(${idx})" style="cursor:pointer;">
+              ${coverChip}
+              ${m.portada_url ? `<img src="${escapeHtml(m.portada_url)}" alt="${escapeHtml(m.titulo)}">` : `<span style="font-size:2rem;color:var(--cyan);">♪</span>`}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="tag">${escapeHtml(m.genero)}</span>
+              <span style="font-size:0.78rem;color:var(--gold);font-weight:700;">${escapeHtml(m.bpm)} BPM</span>
+            </div>
+            <div style="font-weight:700;">${escapeHtml(m.titulo)}</div>
+            ${statusRow}
+            <div style="font-size:0.78rem;color:var(--muted);">${metaLine}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-primary" style="flex:1;padding:7px;" onclick="playIndex(${idx})">${isPlayingCurrent ? '❚❚' : '▶'}</button>
+                ${ownerButtons}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn" title="WhatsApp" style="flex:1;padding:6px 8px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'whatsapp')">WA</button>
+                <button class="btn" title="Facebook" style="flex:1;padding:6px 8px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'facebook')">FB</button>
+                <button class="btn" title="Compartir / Instagram" style="flex:1;padding:6px 8px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'native')">IG</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function playIndex(idx) {
+      if (idx < 0 || idx >= mixes.length) return;
+      if (idx === currentIndex && !audio.paused) {
+        audio.pause();
+        return;
+      }
+      currentIndex = idx;
+      const m = mixes[idx];
+      audio.src = m.mp3_url;
+      setupVisualizer();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      audio.play().catch(() => toast('No se pudo reproducir el MP3'));
+
+      document.getElementById('nowTitleText').textContent = m.titulo;
+      document.getElementById('nowArtist').textContent = `${m.autor_nombre || 'PAULA MUSIC'} · ${m.genero} · ${m.bpm} BPM`;
+      document.getElementById('heroTitle').textContent = m.titulo;
+      document.getElementById('heroMeta').textContent = `${m.autor_nombre || 'Comunidad'} · ${m.genero} · ${m.bpm} BPM`;
+      document.getElementById('playBtn').textContent = '❚❚';
+      updatePlayingIndicators();
+      renderGrid();
+    }
+
+    function togglePlay() {
+      if (currentIndex === -1 && mixes.length) return playIndex(0);
+      if (audio.paused) audio.play();
+      else audio.pause();
+    }
+
+    function nextMix() { if (mixes.length) playIndex((currentIndex + 1) % mixes.length); }
+    function prevMix() { if (mixes.length) playIndex((currentIndex - 1 + mixes.length) % mixes.length); }
+
+    audio.addEventListener('play', () => {
+      document.getElementById('playBtn').textContent = '❚❚';
+      updatePlayingIndicators();
+      renderGrid();
+    });
+
+    audio.addEventListener('pause', () => {
+      document.getElementById('playBtn').textContent = '▶';
+      updatePlayingIndicators();
+      renderGrid();
+    });
+
+    function abrirModal() {
+      if (!session?.token) return abrirAuth('login');
+      document.getElementById('mixForm').reset();
+      document.getElementById('mixId').value = '';
+      document.getElementById('modalTitle').textContent = 'Subir mezcla al catálogo';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function editarMixById(id) {
+      const m = mixes.find(x => String(x.id) === String(id));
+      if (!m || !puedeGestionar(m)) return toast('Sin permisos para editar esta mezcla');
+      document.getElementById('mixId').value = m.id;
+      document.getElementById('mixTitulo').value = m.titulo;
+      document.getElementById('mixBpm').value = m.bpm;
+      document.getElementById('mixDuracion').value = m.duracion;
+      document.getElementById('mixGenero').value = m.genero;
+      document.getElementById('mixUrl').value = m.mp3_url;
+      document.getElementById('mixCover').value = m.portada_url || '';
+      document.getElementById('modalTitle').textContent = 'Editar mi mezcla';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function cerrarModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    async function submitMix(e) {
+      e.preventDefault();
+      if (!session?.token) return abrirAuth('login');
+      const payload = {
+        token: session.token,
+        id: document.getElementById('mixId').value || undefined,
+        titulo: document.getElementById('mixTitulo').value.trim(),
+        bpm: document.getElementById('mixBpm').value,
+        duracion: document.getElementById('mixDuracion').value,
+        genero: document.getElementById('mixGenero').value.trim(),
+        mp3_url: document.getElementById('mixUrl').value.trim(),
+        portada_url: document.getElementById('mixCover').value.trim(),
+        activa: true
+      };
+
+      const btn = document.getElementById('saveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+
+      try {
+        const res = await api('guardarMezcla', payload);
+        mixes = res.mixes || [];
+        poblarGeneros();
+        renderGrid();
+        cerrarModal();
+        toast('Mezcla guardada en el catálogo');
+      } catch (err) {
+        toast('Error al guardar: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar mezcla';
+      }
+    }
+
+    async function borrarMix(id) {
+      if (!session?.token) return abrirAuth('login');
+      try {
+        const res = await api('eliminarMezcla', { token: session.token, id });
+        mixes = res.mixes || [];
+        poblarGeneros();
+        renderGrid();
+        toast('Mezcla eliminada');
+      } catch (err) {
+        toast('Error al eliminar: ' + err.message);
+      }
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      document.getElementById('seekBar').value = (audio.currentTime / audio.duration) * 100;
+      document.getElementById('timeCur').textContent = fmtTime(audio.currentTime);
+      document.getElementById('timeDur').textContent = fmtTime(audio.duration);
+    });
+    audio.addEventListener('ended', nextMix);
+
+    function seekAudio(val) {
+      if (audio.duration) audio.currentTime = (val / 100) * audio.duration;
+    }
+
+    async function compartirMix(id, canal) {
+      const m = mixes.find(x => String(x.id) === String(id));
+      if (!m) return;
+
+      const url = getShareUrl(m.id);
+      const texto = `Escuchá "${m.titulo}" (${m.genero} · ${m.bpm} BPM) en PAULA MUSIC`;
+
+      if (canal === 'whatsapp') {
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (canal === 'facebook') {
+        const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+        window.open(fbUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (canal === 'native' && navigator.share) {
+        try {
+          await navigator.share({ title: 'PAULA MUSIC', text: texto, url });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(`${texto} ${url}`);
+        toast('Enlace copiado (ideal para pegar en Instagram)');
+      } else {
+        toast(url);
+      }
+    }
+
+    renderAuthUI();
+    updatePlayingIndicators();
+    drawVisualizer();
+    cargarMezclas();
+  </script>
+</body>
+</html>
