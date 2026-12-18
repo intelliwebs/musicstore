@@ -4,6 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PAULA MUSIC</title>
+
+
+<!-- Open Graph / WhatsApp / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PAULA MUSIC STORE" />
+<meta property="og:url" content="https://intelliwebs.github.io/musicstore/" />
+<meta property="og:title" content="PAULA MUSIC STORE · DJ Sets" />
+<meta property="og:description" content="Escuchá mezclas, filtrá por BPM o género y compartí tu set favorito." />
+<meta property="og:image" content="https://imgsharehub.com/i/9ho5h7of.webp" />
+<meta property="og:image:secure_url" content="https://imgsharehub.com/i/9ho5h7of.webp" />
+<meta property="og:image:alt" content="Pau Molina DJ - PAULA MUSIC STORE" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="PAULA MUSIC STORE · DJ Sets" />
+<meta name="twitter:description" content="Escuchá mezclas, filtrá por BPM o género y compartí tu set favorito." />
+<meta name="twitter:image" content="https://imgsharehub.com/i/9ho5h7of.webp" />
+
+
+
+
+
   <style>
     :root {
       --bg: #e6ebf2;
@@ -144,11 +166,12 @@
       box-shadow: var(--neu-in);
     }
 
-    .grid {
+    /** como tarjetas   
+ .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 20px;
-    }
+    } 
 
     .card {
       background: var(--surface);
@@ -184,6 +207,94 @@
       object-fit: cover;
       border-radius: 11px;
     }
+    */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--surface);
+  box-shadow: var(--neu-out-sm);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 64px minmax(180px, 1.8fr) auto auto auto;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover { transform: translateY(-2px); }
+
+.card.active {
+  box-shadow: var(--neu-out-sm), 0 0 0 2px var(--gold-bright);
+}
+
+.cover {
+  width: 64px;
+  height: 64px;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  box-shadow: var(--neu-in-sm);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+
+.row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row-title {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row-share {
+  display: flex;
+  gap: 6px;
+}
 
     .tag {
       display: inline-block;
@@ -341,35 +452,265 @@
       font-weight: 500;
     }
 
-    @media (max-width: 820px) {
-      body { padding-bottom: 152px; }
-      main { padding: 14px; }
-      .app { grid-template-columns: 1fr; }
-      aside { box-shadow: 0 6px 14px rgba(194, 203, 216, 0.55); }
-      .hero {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 13px 14px;
-        margin-bottom: 16px;
-        background: var(--bg);
-        box-shadow: 0 10px 22px rgba(194, 203, 216, 0.85), -4px -4px 10px var(--shadow-light);
-      }
-      .hero h2 { font-size: 1rem; margin: 4px 0; }
-      .hero p { margin-bottom: 6px !important; font-size: 0.82rem; }
-      .hero canvas { height: 64px; }
-      .grid { position: relative; z-index: 10; }
-      .player { grid-template-columns: 1fr; gap: 8px; }
-    }
+@media (max-width: 820px) {
+  body {
+    padding-bottom: 152px;
+    overflow-x: clip;
+  }
+
+  main {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    box-shadow: 0 6px 14px rgba(194, 203, 216, 0.55);
+  }
+
+  .hero {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 13px 14px;
+    margin-bottom: 16px;
+    background: var(--bg);
+    box-shadow: 0 10px 22px rgba(194, 203, 216, 0.85), -4px -4px 10px var(--shadow-light);
+  }
+
+  .hero h2 { font-size: 1rem; margin: 4px 0; }
+  .hero p { margin-bottom: 6px !important; font-size: 0.82rem; }
+  .hero canvas { height: 64px; }
+
+  .grid {
+    position: relative;
+    z-index: 10;
+  }
+
+  .card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .cover {
+    width: 56px;
+    height: 56px;
+  }
+
+  .row-badges,
+  .row-actions,
+  .row-share {
+    grid-column: 1 / -1;
+  }
+
+  .row-actions {
+    flex-wrap: wrap;
+  }
+
+  .row-actions .btn-primary {
+    flex: 1;
+  }
+
+  .player {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+}
+
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background: #090d16;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.welcome-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(9, 13, 22, 0.88) 100%),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP5vrYpIT5WIhMIg8GtXRpoRKdztcjiKpeRymFZu-EpR0RLEJswyiqaVs&s=10");
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) saturate(1.15);
+  transform: scale(1.04);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 28px;
+  border-radius: 26px;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: #f8fafc;
+}
+
+.welcome-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #22d3ee;
+  background: rgba(8, 145, 178, 0.18);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.welcome-title {
+  margin: 16px 0 10px;
+  font-size: clamp(2rem, 6vw, 3.35rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+.welcome-subtitle {
+  margin: 0 auto 24px;
+  max-width: 460px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.welcome-eq {
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.welcome-eq span {
+  width: 7px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #22d3ee, #f59e0b);
+  animation: welcomeEq 0.9s ease-in-out infinite;
+}
+
+.welcome-eq span:nth-child(2n) { animation-delay: 0.18s; }
+.welcome-eq span:nth-child(3n) { animation-delay: 0.36s; }
+.welcome-eq span:nth-child(4n) { animation-delay: 0.54s; }
+
+@keyframes welcomeEq {
+  0%, 100% { height: 10px; opacity: 0.65; }
+  50% { height: 42px; opacity: 1; }
+}
+
+.welcome-cta {
+  padding: 14px 28px;
+  font-size: 1rem;
+  border-radius: 999px;
+}
+
+
+
+.brand-logo-img {
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto;
+  box-shadow: var(--neu-out-sm);
+}
+
+@media (max-width: 820px) {
+  .brand-logo-img {
+    max-width: 120px;
+  }
+}
+
+
+
+
+
+
+
+
+
   </style>
 </head>
 <body>
+
+
+<section id="welcomeScreen" class="welcome-screen" aria-label="Bienvenida a PAULA MUSIC STORE">
+  <div class="welcome-backdrop"></div>
+  <div class="welcome-content">
+    <div class="welcome-pill">DJ SETS · CATÁLOGO MP3</div>
+    <h1 class="welcome-title">PAULA MUSIC STORE</h1>
+    <p class="welcome-subtitle">
+      Escuchá mezclas, filtrá por BPM o género y compartí tu set favorito.
+    </p>
+
+    <div class="welcome-eq" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="welcome-actions">
+      <button type="button" class="btn btn-primary welcome-cta" onclick="entrarAlCatalogo()">
+        Ir al reproductor
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   <div class="toast-wrap" id="toasts"></div>
 
   <div class="app">
     <aside>
+     <img
+    src="https://imgsharehub.com/i/9ho5h7of.webp"
+    alt="Pau Molina DJ"
+    class="brand-logo-img"
+  />
       <div class="brand">
         <div class="cube">PM</div>
         <div>
@@ -603,6 +944,18 @@
       if (!s || s.includes('1899') || s.includes('GMT')) return '';
       return s;
     }
+
+   function fechaVisible(val) {
+  const s = String(val || '').trim();
+  if (!s) return '';
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return s;
+  return d.toLocaleDateString('es-AR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  });
+}
 
     function cargarSesion() {
       try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
@@ -905,37 +1258,45 @@
           <button class="btn" style="padding:7px 10px;" onclick="borrarMix('${escapeHtml(m.id)}')">✕</button>
         ` : '';
 
-        const dur = duracionVisible(m.duracion);
-        const metaLine = dur
-          ? `Por ${escapeHtml(m.autor_nombre || 'Comunidad')} · ${escapeHtml(dur)}`
-          : `Por ${escapeHtml(m.autor_nombre || 'Comunidad')}`;
+       const dur = duracionVisible(m.duracion);
+const fecha = fechaVisible(m.creado_en);
+const partesMeta = [
+  `Por ${escapeHtml(m.autor_nombre || 'Comunidad')}`,
+  dur ? escapeHtml(dur) : '',
+  fecha ? escapeHtml(fecha) : ''
+].filter(Boolean);
+const metaLine = partesMeta.join(' · ');
 
-        return `
-          <article class="card ${activeClass}">
-            <div class="cover" onclick="playIndex(${idx})" style="cursor:pointer;">
-              ${coverChip}
-              ${m.portada_url ? `<img src="${escapeHtml(m.portada_url)}" alt="${escapeHtml(m.titulo)}">` : `<span style="font-size:2rem;color:var(--cyan);">♪</span>`}
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="tag">${escapeHtml(m.genero)}</span>
-              <span style="font-size:0.78rem;color:var(--gold);font-weight:700;">${escapeHtml(m.bpm)} BPM</span>
-            </div>
-            <div style="font-weight:700;">${escapeHtml(m.titulo)}</div>
-            ${statusRow}
-            <div style="font-size:0.78rem;color:var(--muted);">${metaLine}</div>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
-              <div style="display:flex;gap:8px;">
-                <button class="btn btn-primary" style="flex:1;padding:7px;" onclick="playIndex(${idx})">${isPlayingCurrent ? '❚❚' : '▶'}</button>
-                ${ownerButtons}
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button class="btn" title="WhatsApp" style="flex:1;padding:6px 8px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'whatsapp')">WA</button>
-                <button class="btn" title="Facebook" style="flex:1;padding:6px 8px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'facebook')">FB</button>
-                <button class="btn" title="Compartir / Instagram" style="flex:1;padding:6px 8px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'native')">IG</button>
-              </div>
-            </div>
-          </article>
-        `;
+       return `
+  <article class="card ${activeClass}">
+    <div class="cover" onclick="playIndex(${idx})" style="cursor:pointer;">
+      ${coverChip}
+      ${m.portada_url ? `<img src="${escapeHtml(m.portada_url)}" alt="${escapeHtml(m.titulo)}">` : `<span style="font-size:1.5rem;color:var(--cyan);">♪</span>`}
+    </div>
+
+    <div class="row-main">
+      <div class="row-title">${escapeHtml(m.titulo)}</div>
+      <div class="row-meta">${metaLine}</div>
+      ${statusRow}
+    </div>
+
+    <div class="row-badges">
+      <span class="tag">${escapeHtml(m.genero)}</span>
+      <span style="font-size:0.78rem;color:var(--gold);font-weight:700;">${escapeHtml(m.bpm)} BPM</span>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn btn-primary" style="padding:8px 14px;" onclick="playIndex(${idx})">${isPlayingCurrent ? '❚❚' : '▶'}</button>
+      ${ownerButtons}
+    </div>
+
+    <div class="row-share">
+      <button class="btn" title="WhatsApp" style="padding:7px 9px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'whatsapp')">WA</button>
+      <button class="btn" title="Facebook" style="padding:7px 9px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'facebook')">FB</button>
+      <button class="btn" title="Compartir / Instagram" style="padding:7px 9px;font-size:0.78rem;" onclick="compartirMix('${escapeHtml(m.id)}', 'native')">IG</button>
+    </div>
+  </article>
+`;
       }).join('');
     }
 
@@ -1108,10 +1469,38 @@
       }
     }
 
+
+function entrarAlCatalogo() {
+  const screen = document.getElementById('welcomeScreen');
+  if (!screen) return;
+  screen.classList.add('is-hidden');
+  document.querySelector('main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Si el usuario abre un enlace compartido (?mix=ID), saltamos directo al catálogo
+(function initWelcome() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mix')) {
+    document.getElementById('welcomeScreen')?.classList.add('is-hidden');
+  }
+})();
+
     renderAuthUI();
     updatePlayingIndicators();
     drawVisualizer();
     cargarMezclas();
+
+
+
+
+
+
+
+
+
+
+
+
   </script>
 </body>
 </html>
