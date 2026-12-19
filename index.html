@@ -9,18 +9,18 @@
 <!-- Open Graph / WhatsApp / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PAULA MUSIC STORE" />
-<meta property="og:url" content="https://intelliwebs.github.io/musicstore/" />
+<meta property="og:url" content="https://imgsharehub.com/i/jrcwalkx.webp" />
 <meta property="og:title" content="PAULA MUSIC STORE · DJ Sets" />
 <meta property="og:description" content="Escuchá mezclas, filtrá por BPM o género y compartí tu set favorito." />
-<meta property="og:image" content="https://imgsharehub.com/i/9ho5h7of.webp" />
-<meta property="og:image:secure_url" content="https://imgsharehub.com/i/9ho5h7of.webp" />
+<meta property="og:image" content="https://imgsharehub.com/i/jrcwalkx.webp" />
+<meta property="og:image:secure_url" content="https://imgsharehub.com/i/jrcwalkx.webp" />
 <meta property="og:image:alt" content="Pau Molina DJ - PAULA MUSIC STORE" />
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="PAULA MUSIC STORE · DJ Sets" />
 <meta name="twitter:description" content="Escuchá mezclas, filtrá por BPM o género y compartí tu set favorito." />
-<meta name="twitter:image" content="https://imgsharehub.com/i/9ho5h7of.webp" />
+<meta name="twitter:image" content="https://imgsharehub.com/i/jrcwalkx.webp" />
 
 
 
@@ -548,8 +548,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(9, 13, 22, 0.88) 100%),
-    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP5vrYpIT5WIhMIg8GtXRpoRKdztcjiKpeRymFZu-EpR0RLEJswyiqaVs&s=10");
+    linear-gradient(180deg, rgba(9, 13, 22, 0.5) 0%, rgba(9, 13, 22, 0.88) 100%),
+    url("https://imgsharehub.com/i/k71zka9j.webp");
   background-size: cover;
   background-position: center;
   filter: blur(2px) saturate(1.15);
@@ -668,7 +668,8 @@
   <div class="welcome-backdrop"></div>
   <div class="welcome-content">
     <div class="welcome-pill">DJ SETS · CATÁLOGO MP3</div>
-    <h1 class="welcome-title">PAULA MUSIC STORE</h1>
+    <h1 class="welcome-title">PAU MOLINA</h1>
+      <h3 style="color:rgb(233, 184, 22)" class="">MUSIC STORE</h3>
     <p class="welcome-subtitle">
       Escuchá mezclas, filtrá por BPM o género y compartí tu set favorito.
     </p>
@@ -707,7 +708,7 @@
   <div class="app">
     <aside>
      <img
-    src="https://imgsharehub.com/i/9ho5h7of.webp"
+    src="https://imgsharehub.com/i/l2510zxw.webp"
     alt="Pau Molina DJ"
     class="brand-logo-img"
   />
@@ -731,9 +732,18 @@
       <button class="btn btn-primary" id="uploadBtn" style="display:none;" onclick="abrirModal()">+ Subir mi música</button>
       <button class="btn" onclick="cargarMezclas()">Sincronizar catálogo</button>
 
-      <div style="color:var(--muted); font-size:0.82rem; line-height:1.5;">
-        Cualquier visitante puede escuchar. Regístrate para publicar tus mezclas y editar o borrar solo las tuyas.
-      </div>
+     <div style="color:var(--muted); font-size:0.82rem; line-height:1.5; min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word;">
+  Cualquier visitante puede escuchar. Regístrate para publicar tus mezclas y editar o borrar solo las tuyas.
+  Tus audios deben estar subidos a <strong>GitHub</strong> con enlace público directo (evita enlaces privados o de login) y las portadas también deben ser públicas (por ejemplo en <strong>Postimages</strong>).
+  <div style="margin-top:6px; font-size:0.74rem; opacity:0.9; display:flex; flex-direction:column; gap:3px;">
+    <code style="display:block; white-space:normal; overflow-wrap:anywhere; word-break:break-all; background:rgba(0,0,0,0.15); padding:4px 6px; border-radius:6px;">
+      https://raw.githubusercontent.com/usuario/repo/main/mix01.mp3
+    </code>
+    <code style="display:block; white-space:normal; overflow-wrap:anywhere; word-break:break-all; background:rgba(0,0,0,0.15); padding:4px 6px; border-radius:6px;">
+      https://i.postimg.cc/xxxxxxxx/portada.jpg
+    </code>
+  </div>
+</div>
     </aside>
 
     <main>
@@ -1490,17 +1500,6 @@ function entrarAlCatalogo() {
     updatePlayingIndicators();
     drawVisualizer();
     cargarMezclas();
-
-
-
-
-
-
-
-
-
-
-
 
   </script>
 </body>
